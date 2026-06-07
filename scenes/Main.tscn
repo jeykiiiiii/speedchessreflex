@@ -1,0 +1,321 @@
+[gd_scene format=3 uid="uid://rsxy5g5r4l4v"]
+
+[ext_resource type="Script" uid="uid://gmvwj56in6b1" path="res://scripts/main.gd" id="1_c01mt"]
+[ext_resource type="Script" uid="uid://cqij6xm5elvhn" path="res://scripts/chess_board.gd" id="2_nxtc6"]
+[ext_resource type="Script" uid="uid://ddsoduehrpx4u" path="res://scripts/chess_engine.gd" id="3_jlsqs"]
+[ext_resource type="Script" uid="uid://c7fks8ynl3p6o" path="res://scripts/reflex_duel_manager.gd" id="4_q8u5g"]
+[ext_resource type="Script" uid="uid://bf07xfu3jdbi2" path="res://scripts/reflex_duel_ui.gd" id="5_lhr70"]
+[ext_resource type="Script" uid="uid://bvw8gg15y7tii" path="res://scripts/game_ui.gd" id="6_wp0k4"]
+
+[node name="Main" type="Node" unique_id=1089757309]
+script = ExtResource("1_c01mt")
+
+[node name="ChessBoard" type="Node2D" parent="." unique_id=927200761]
+script = ExtResource("2_nxtc6")
+
+[node name="HighlightLayer" type="Node2D" parent="ChessBoard" unique_id=1825831536]
+
+[node name="PiecesLayer" type="Node2D" parent="ChessBoard" unique_id=776594733]
+
+[node name="ChessEngine" type="Node" parent="ChessBoard" unique_id=1488501454]
+script = ExtResource("3_jlsqs")
+
+[node name="ReflexDuelManager" type="Node" parent="." unique_id=748583662]
+script = ExtResource("4_q8u5g")
+
+[node name="ReflexDuelUI" type="CanvasLayer" parent="." unique_id=1988483091]
+script = ExtResource("5_lhr70")
+
+[node name="RootPanel" type="Panel" parent="ReflexDuelUI" unique_id=1421567107]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="FlashOverlay" type="ColorRect" parent="ReflexDuelUI/RootPanel" unique_id=292561553]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 1, 0, 0.4)
+
+[node name="CountdownLabel" type="Label" parent="ReflexDuelUI/RootPanel" unique_id=1405523366]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -80.0
+offset_right = 100.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 72
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="ReflexDuelUI/RootPanel" unique_id=1551122827]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_right = 150.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 28
+text = "Get Ready..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AttackerPanel" type="VBoxContainer" parent="ReflexDuelUI/RootPanel" unique_id=1788870681]
+layout_mode = 0
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 50.0
+offset_top = -80.0
+offset_right = 250.0
+offset_bottom = 80.0
+grow_vertical = 2
+
+[node name="NameLabel" type="Label" parent="ReflexDuelUI/RootPanel/AttackerPanel" unique_id=2127385633]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "White Pawn
+(Attacker)"
+horizontal_alignment = 1
+
+[node name="HealthBar" type="ProgressBar" parent="ReflexDuelUI/RootPanel/AttackerPanel" unique_id=175222134]
+custom_minimum_size = Vector2(220, 25)
+layout_mode = 2
+value = 100.0
+
+[node name="TimeLabel" type="Label" parent="ReflexDuelUI/RootPanel/AttackerPanel" unique_id=1423258503]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "--- ms"
+horizontal_alignment = 1
+
+[node name="VSLabel" type="Label" parent="ReflexDuelUI/RootPanel" unique_id=1121582752]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 36
+text = "VS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DefenderPanel" type="VBoxContainer" parent="ReflexDuelUI/RootPanel" unique_id=841748806]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -80.0
+offset_right = -50.0
+offset_bottom = 80.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="NameLabel" type="Label" parent="ReflexDuelUI/RootPanel/DefenderPanel" unique_id=1061384493]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Black Pawn
+(Defender)"
+horizontal_alignment = 1
+
+[node name="HealthBar" type="ProgressBar" parent="ReflexDuelUI/RootPanel/DefenderPanel" unique_id=2036965446]
+custom_minimum_size = Vector2(220, 25)
+layout_mode = 2
+value = 100.0
+
+[node name="TimeLabel" type="Label" parent="ReflexDuelUI/RootPanel/DefenderPanel" unique_id=517809047]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "--- ms"
+horizontal_alignment = 1
+
+[node name="TapButton" type="Button" parent="ReflexDuelUI/RootPanel" unique_id=1801289464]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -120.0
+offset_right = 100.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "TAP!"
+
+[node name="ResultLabel" type="Label" parent="ReflexDuelUI/RootPanel" unique_id=150867142]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = 60.0
+offset_right = 200.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "ATTACKER WINS!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameUI" type="CanvasLayer" parent="." unique_id=1702037053]
+script = ExtResource("6_wp0k4")
+
+[node name="Panel" type="Panel" parent="GameUI" unique_id=590846831]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -385.0
+offset_top = -628.0
+offset_right = -25.0
+offset_bottom = -29.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="TimerPanel" type="HBoxContainer" parent="GameUI/Panel" unique_id=285349016]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 50.0
+grow_horizontal = 2
+alignment = 1
+
+[node name="PlayerTimer" type="Label" parent="GameUI/Panel/TimerPanel" unique_id=961455932]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "10:00"
+horizontal_alignment = 1
+
+[node name="AITimer" type="Label" parent="GameUI/Panel/TimerPanel" unique_id=180933305]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "10:00"
+horizontal_alignment = 1
+
+[node name="TurnLabel" type="Label" parent="GameUI/Panel" unique_id=981705190]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 55.0
+offset_bottom = 85.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 18
+text = "White's Turn"
+horizontal_alignment = 1
+
+[node name="MoveLog" type="VBoxContainer" parent="GameUI/Panel" unique_id=1175345472]
+layout_mode = 1
+offset_left = 10.0
+offset_top = 95.0
+offset_right = 210.0
+offset_bottom = 295.0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="GameUI/Panel/MoveLog" unique_id=1856492430]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBox" type="VBoxContainer" parent="GameUI/Panel/MoveLog/ScrollContainer" unique_id=1256340255]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ButtonRow" type="HBoxContainer" parent="GameUI/Panel" unique_id=316617893]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = -82.0
+offset_right = 1.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="StartButton" type="Button" parent="GameUI/Panel/ButtonRow" unique_id=2098475234]
+custom_minimum_size = Vector2(90, 35)
+layout_mode = 2
+text = "Start"
+
+[node name="DrawButton" type="Button" parent="GameUI/Panel/ButtonRow" unique_id=1835520888]
+custom_minimum_size = Vector2(90, 35)
+layout_mode = 2
+text = "Draw"
+
+[node name="ResignButton" type="Button" parent="GameUI/Panel/ButtonRow" unique_id=388340797]
+custom_minimum_size = Vector2(90, 35)
+layout_mode = 2
+text = "Resign"
+
+[node name="GameOverPanel" type="Panel" parent="GameUI" unique_id=503083292]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -100.0
+offset_right = 150.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="GameUI/GameOverPanel" unique_id=1199246005]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -60.0
+offset_right = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "Game Over!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RematchButton" type="Button" parent="GameUI/GameOverPanel" unique_id=1662412787]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = 20.0
+offset_right = 60.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Rematch"
